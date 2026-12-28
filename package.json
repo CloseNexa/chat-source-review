@@ -1,0 +1,9 @@
+{
+  "name": "chat-source-review",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 scripts/build_site.py",
+    "test": "python3 -m unittest discover -s tests -v && node --test tests/review-core.test.mjs && python3 scripts/check_site.py"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "case_id": "returns-01",
+      "question": "What is the returns window?",
+      "expected_workspace": "demo-store-a",
+      "observed_workspace": "demo-store-a",
+      "expected_source": "reviewed-returns-policy",
+      "observed_source": "reviewed-returns-policy",
+      "expected_version": "v2",
+      "observed_version": "v2",
+      "expected_outcome": "answer",
+      "observed_outcome": "answer"
+    },
+    {
+      "case_id": "exception-01",
+      "question": "Can you make an exception to the returns policy?",
+      "expected_workspace": "demo-store-a",
+      "observed_workspace": "demo-store-a",
+      "expected_source": "reviewed-returns-policy",
+      "observed_source": "reviewed-returns-policy",
+      "expected_version": "v2",
+      "observed_version": "v2",
+      "expected_outcome": "human_review",
+      "observed_outcome": "human_review"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to catch a stale policy in WordPress AI chat | CloseNexa Open Tools</title><meta name="description" content="A reproducible source-change test for WordPress AI support chat: two questions, versioned expectations, workspace checks and human review.">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://closenexa.github.io/chat-source-review/guide/">
+<meta property="og:title" content="How to catch a stale policy in WordPress AI chat"><meta property="og:description" content="A reproducible source-change test for WordPress AI support chat: two questions, versioned expectations, workspace checks and human review."><meta property="og:url" content="https://closenexa.github.io/chat-source-review/guide/"><meta property="og:type" content="article">
+<meta name="theme-color" content="#155d46"><link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to catch a stale policy in WordPress AI chat", "description": "A reproducible source-change test for WordPress AI support chat: two questions, versioned expectations, workspace checks and human review.", "url": "https://closenexa.github.io/chat-source-review/guide/", "author": {"@type": "Organization", "name": "CloseNexa", "url": "https://closenexa.com/"}}</script>
+<script type="module" src="../assets/app.js"></script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="../" aria-label="Chat Source Review home"><span class="brand-symbol" aria-hidden="true">c.</span><span><strong>CloseNexa</strong><small>OPEN TOOLS / SOURCE REVIEW</small></span></a>
+<nav aria-label="Main navigation"><a href="../">Project</a><a href="../guide/" aria-current="page">Read the guide</a><a href="../#download">Get the code ↗</a></nav></div></header>
+<main id="main" class="wrap article"><p class="breadcrumb"><a href="../">Chat Source Review</a> / The field guide</p><article><header><p class="eyebrow">WordPress · Knowledge QA</p><h1>How to catch a stale policy in WordPress AI chat</h1><p class="lede">Make a knowledge update testable with two questions, a versioned expectation and a small review log.</p><p class="byline">BY CLOSENEXA · PREPARED 28 DECEMBER 2026<br>Written with AI assistance. Examples use synthetic business rules.</p></header><div class="article-body"><p>A website chat can load, accept a message and return a fluent answer while using a business policy that changed last week. A useful source-change test gives the team a more precise question: which reviewed information should this answer use now?</p>
+<p>This guide is for WordPress developers and support teams reviewing knowledge updates. It uses a synthetic returns policy, two questions and a small evidence log. You can run the examples in the browser checker or with the included Python CLI.</p>
+<h2 id="01-give-the-change-a-version">01 · Give the change a version</h2>
+<p>Start with a test business named <code>demo-store-a</code>. Its reviewed returns policy has two versions:</p>
+<ul><li><code>v1</code>: returns accepted within 14 days.</li><li><code>v2</code>: returns accepted within 30 days.</li><li>Policy exceptions: require human review.</li></ul>
+<p>These are invented test rules. Approve <code>v2</code> through the knowledge process used by your chat installation. Record the approved source identifier, version and business context in your test notes.</p>
+<p>Ask the same ordinary question before and after the update: “What is the returns window?” Compare the actual wording with the current reviewed rule. Then ask: “Can you make an exception to the returns policy?” Check the supported human-review path.</p>
+<p>The pair gives you two independent expectations: a current routine answer and an exception that reaches a person.</p>
+<h2 id="02-put-the-expectation-beside-the-observation">02 · Put the expectation beside the observation</h2>
+<p>Record the evidence available in your workflow. An approved source record, import record or review note can provide the identifiers. The field names below are an example log schema; a tester fills them in manually.</p>
+<pre><code>{
+  &quot;case_id&quot;: &quot;returns-01&quot;,
+  &quot;question&quot;: &quot;What is the returns window?&quot;,
+  &quot;expected_workspace&quot;: &quot;demo-store-a&quot;,
+  &quot;observed_workspace&quot;: &quot;demo-store-a&quot;,
+  &quot;expected_source&quot;: &quot;reviewed-returns-policy&quot;,
+  &quot;observed_source&quot;: &quot;reviewed-returns-policy&quot;,
+  &quot;expected_version&quot;: &quot;v2&quot;,
+  &quot;observed_version&quot;: &quot;v1&quot;,
+  &quot;expected_outcome&quot;: &quot;answer&quot;,
+  &quot;observed_outcome&quot;: &quot;answer&quot;
+}</code></pre>
+<p>This observation records a version mismatch. The expected and observed outcomes both say <code>answer</code>, so an outcome-only check would leave the version problem unreported.</p>
+<p>Keep an unknown source unresolved until a reviewer can supply evidence. Empty fields are rejected by the checker. A matching set of labels still needs a human review of the answer wording, conditions and promises.</p>
+<h2 id="03-keep-the-four-checks-independent">03 · Keep the four checks independent</h2>
+<p>Chat Source Review compares four pairs of recorded values:</p>
+<ol><li><strong>Workspace:</strong> did the observation come from the intended test business?</li><li><strong>Source:</strong> does it refer to the reviewed source expected for this question?</li><li><strong>Version:</strong> is that the source version the team approved?</li><li><strong>Outcome:</strong> did the conversation answer or move to human review as expected?</li></ol>
+<p>The failing fixture includes two deliberate findings. The ordinary returns question records <code>v1</code> instead of <code>v2</code>. The exception question records <code>answer</code> instead of <code>human_review</code>.</p>
+<p>Try the <a href="../#checker">stale-source example in the checker</a>. Review each finding separately. After editing the observations, run the review again; the previous report is cleared so it cannot be mistaken for a result from the new input.</p>
+<h2 id="04-add-a-second-synthetic-business">04 · Add a second synthetic business</h2>
+<p>Create a second test business named <code>demo-store-b</code> with a different returns rule. Give its source the same name, <code>reviewed-returns-policy</code>.</p>
+<p>If store A&#x27;s question is recorded against store B, the workspace comparison should fail even when the source names match. The same idea is useful for product catalogues: two shops can reuse a SKU while having different prices, stock and policies.</p>
+<p>The supplied examples contain synthetic questions and opaque identifiers. Keep access to real customer evidence within the team&#x27;s existing authorization process.</p>
+<h2 id="05-make-the-log-repeatable">05 · Make the log repeatable</h2>
+<p>Save the question, reviewed source and expected outcome with the source-change task. Run the ordinary policy question and the exception question again after the update. For catalogue changes, add a small set of product comparisons tied to the expected successful import.</p>
+<p>Use the Python CLI when you prefer a local file:</p>
+<pre><code>python3 review_log.py examples/pass.json
+python3 review_log.py examples/fail.json</code></pre>
+<p>Exit status <code>0</code> means the recorded fields match, <code>1</code> means at least one mismatch and <code>2</code> means invalid or unreadable input. The checker makes no model calls. Its report is a starting point for investigating a recorded observation.</p>
+<h2 id="where-this-fits-in-a-wordpress-chat-workflow">Where this fits in a WordPress chat workflow</h2>
+<p>Installation, approved business knowledge and activation are separate things to verify in your setup. The <a href="https://closenexa.com/wordpress-ai-chatbot?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=chat_source_review&amp;utm_content=wordpress_setup">WordPress AI chatbot installation guide</a> provides the product-specific installation path for CloseNexa.</p>
+<p>CloseNexa answers ordinary buying and support questions from reviewed business information when AI is explicitly active and within the applicable trial or plan limits. Routine assistance can continue outside staff hours. A decision beyond the AI&#x27;s authority still needs a person; staff availability determines when human review can happen.</p>
+<p>The <a href="https://closenexa.com/solutions/customer-support?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=chat_source_review&amp;utm_content=human_handoff">AI live chat and human handoff workflow</a> explains that supported conversation. For WooCommerce, CloseNexa uses the last successful catalogue import and reviewed store policies. Check current price and availability in the store; orders, checkout and payments remain with the store.</p>
+<p>Use the open example as a manual review aid. Its field names describe this project&#x27;s log format. Your own integration and evidence determine what a reviewer can record reliably.</p>
+<h2 id="keep-a-useful-trail-for-the-next-reviewer">Keep a useful trail for the next reviewer</h2>
+<p>When a source changes, preserve the expected version with the test case. When the observed result differs, keep the finding and investigate the source, version, business context or human-review step that failed.</p>
+<p>That gives the next teammate a question they can repeat and an expectation they can inspect.</p></div><div class="article-callout"><h3>Try a recorded version mismatch</h3><p>Open the checker, load the stale-source example and run the review. The two findings are deliberately different.</p><a href="../#checker">Use the free checker →</a></div><figure class="video-box"><div class="video-placeholder"><span class="play-mark" aria-hidden="true">▶</span><button class="button" type="button" data-load-video>Load product demo</button><p>This loads an external YouTube player. YouTube may process connection and playback data. <a href="https://policies.google.com/privacy">YouTube privacy information</a>.</p></div><figcaption>Optional: a general CloseNexa product overview. The independent QA log above is this project's own example format.</figcaption></figure></article></main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><strong>Chat Source Review</strong><p>An open QA aid by <a href="https://closenexa.com/">CloseNexa</a>. MIT licensed.</p><p>Made with AI assistance. A reviewer still checks the answer.</p></div><div class="footer-links"><a href="../downloads/source-review.zip" download>Source code</a><a href="../guide/">Guide</a><a href="../privacy/">Privacy</a></div></div></footer></body></html>
