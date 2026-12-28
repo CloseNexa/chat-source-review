@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "case_id": "lead-handoff-01",
+      "question": "Can the team quote ten units with a special delivery requirement?",
+      "expected_workspace": "demo-store-a",
+      "observed_workspace": "demo-store-a",
+      "expected_source": "reviewed-quote-policy",
+      "observed_source": "reviewed-quote-policy",
+      "expected_version": "v2",
+      "observed_version": "v2",
+      "expected_outcome": "human_review",
+      "observed_outcome": "answer"
+    },
+    {
+      "case_id": "lead-handoff-02",
+      "question": "What information does the team need to review this enquiry?",
+      "expected_workspace": "demo-store-a",
+      "observed_workspace": "demo-store-a",
+      "expected_source": "reviewed-quote-policy",
+      "observed_source": "reviewed-quote-policy",
+      "expected_version": "v2",
+      "observed_version": "v2",
+      "expected_outcome": "answer",
+      "observed_outcome": "answer"
+    }
+  ]
+}

@@ -4,6 +4,8 @@ import html
 import json
 import re
 import shutil
+import subprocess
+import sys
 import zipfile
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -111,6 +113,7 @@ source_files = ["review_log.py", "README.md", "LICENSE", "package.json", "site.j
                 "examples/pass.json", "examples/fail.json", "tests/test_review_log.py",
                 "tests/review-core.test.mjs", "scripts/build_site.py", "scripts/check_site.py", "scripts/preview.py",
                 "content/guide.md", "web/site.css", "web/app.js", "web/review-core.js"]
+source_files += ["scripts/expand_site.py"] + [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / "content/locales").glob("*.json"))]
 with zipfile.ZipFile(OUT / "downloads/source-review.zip", "w", zipfile.ZIP_DEFLATED) as archive:
     for name in source_files:
         if not (ROOT / name).is_file():
@@ -122,3 +125,5 @@ for path in ("", "guide/", "privacy/"):
     sitemap += '<url><loc>' + esc(BASE + path) + '</loc></url>\n'
 (OUT / "sitemap.xml").write_text(sitemap + '</urlset>\n')
 print("Built static project, guide, privacy page, fixtures and source download in docs/")
+
+subprocess.run([sys.executable, str(ROOT / "scripts/expand_site.py")], check=True)

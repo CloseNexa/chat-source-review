@@ -1,0 +1,112 @@
+{
+  "name": "Deutsch",
+  "dir": "ltr",
+  "ui": {
+    "project": "Projekt",
+    "guides": "Anleitungen",
+    "source": "Quellcode",
+    "headline": "Prüfen Sie die Quelle einer Antwort",
+    "intro": "Ein kostenloses Prüfwerkzeug mit praktischen Anleitungen für Änderungen am Chat-Wissen.",
+    "input": "Beobachtungsprotokoll · JSON",
+    "matching": "Passendes Beispiel laden",
+    "stale": "Veraltetes Beispiel laden",
+    "run": "Prüfung starten",
+    "download": "Bericht herunterladen",
+    "mismatches": "Erfasste Abweichungen",
+    "case": "Fall",
+    "field": "Feld",
+    "expected": "Erwartet",
+    "observed": "Beobachtet",
+    "json": "JSON-Bericht anzeigen",
+    "ready": "Bereit zur Prüfung der erfassten Beobachtungen.",
+    "local": "Das Protokoll wird in diesem Tab verarbeitet. Kein Upload, keine Speicherung und keine KI-Aufrufe.",
+    "read": "Anleitung lesen",
+    "context": "Produktkontext",
+    "use": "Werkzeug öffnen",
+    "disclosure": "Mit KI-Unterstützung erstellt. Alle Beispiele sind fiktiv.",
+    "privacy": "Datenschutz",
+    "schema": "Das JSON-Schema und die Beispielfragen sind auf Englisch. Die prüfende Person erfasst die Belege.",
+    "cases": "Fälle geprüft",
+    "differences": "erfasste Abweichungen",
+    "match": "Die erfassten Felder stimmen überein.",
+    "loaded": "Beispiel geladen. Starten Sie die Prüfung.",
+    "invalid": "Ungültige Eingabe. Prüfen Sie JSON und ergänzen Sie alle Belegfelder.",
+    "video": "Produktüberblick auf Englisch",
+    "load_video": "Produktdemo laden",
+    "video_notice": "Ein externer YouTube-Player wird geladen.",
+    "hosting": "Hosting und externe Dienste",
+    "privacy_body": "GitHub verarbeitet Verbindungsdaten für das Hosting. YouTube wird erst nach einem Klick geladen. Für externe Dienste gelten deren Datenschutzregeln."
+  },
+  "topics": {
+    "knowledge-readiness": {
+      "title": "Prüfbare Antworten vor der Aktivierung eines KI-Website-Chats",
+      "intro": "Ein sichtbares Chatfenster zeigt, dass die Oberfläche geladen wurde. Bereiten Sie vor der Aktivierung die Informationen vor, die für normale Antworten freigegeben sind. Ein fiktives FAQ mit Öffnungszeiten eignet sich als erste Quelle.",
+      "steps": [
+        "Erfassen Sie das geprüfte FAQ und seine freigegebene Version für demo-store-a.",
+        "Fragen Sie nach Öffnungszeiten und anschließend nach einer Ausnahme von den veröffentlichten Regeln.",
+        "Vergleichen Sie Quellenversion und Übergabeergebnis; prüfen Sie den Antworttext gesondert."
+      ],
+      "limits": "Bei ausdrücklich aktivierter KI und innerhalb der Tarifgrenzen kann CloseNexa normale Fragen auch außerhalb der Arbeitszeiten beantworten. Entscheidungen außerhalb ihrer Befugnisse brauchen einen Menschen; eine sofortige Antwort des Teams ist nicht garantiert."
+    },
+    "wordpress-launch": {
+      "title": "Drei getrennte Prüfungen für den WordPress-KI-Chat",
+      "intro": "Prüfen Sie Plugin-Installation, Verbindung zum gehosteten Konto und KI-Aktivierung getrennt. Das Widget kann erscheinen, bevor geprüfte Informationen oder eine geeignete Testphase bereitstehen. Bewahren Sie Belege für jeden Schritt auf.",
+      "steps": [
+        "Nutzen Sie die dokumentierte WordPress-Installation und prüfen Sie die Verbindung zum richtigen Konto.",
+        "Geben Sie ein kurzes FAQ frei und erfassen Sie Geschäfts- und Quellenkennungen.",
+        "Prüfen Sie Aktivierung und Test- oder Tarifbedingungen; testen Sie danach eine normale Frage und eine Ausnahme."
+      ],
+      "limits": "Das Protokoll vergleicht manuell erfasste Beobachtungen. Es liest keine WordPress-Einstellungen und bestätigt keine Aktivierung automatisch. Einrichtung und Berechtigungen sind im tatsächlichen CloseNexa-Konto zu prüfen."
+    },
+    "woocommerce-snapshots": {
+      "title": "WooCommerce-Katalogstände mit zwei Shops prüfen",
+      "intro": "Nutzen Sie zwei fiktive Shops mit identischer SKU und unterschiedlichen Daten. Erfassen Sie für jeden den letzten erfolgreichen Import. So lassen sich ein alter Datenstand und eine Beobachtung aus dem falschen Shop getrennt erkennen.",
+      "steps": [
+        "Vergeben Sie in demo-store-a und demo-store-b dieselbe SKU mit unterschiedlichen Merkmalen und Preisen.",
+        "Notieren Sie die erwarteten Importversionen und fragen Sie in beiden Shops nach einem Produktvergleich.",
+        "Prüfen Sie Shop- und Versionsabweichungen und vergleichen Sie die Antwort mit den importierten Datensätzen."
+      ],
+      "limits": "CloseNexa nutzt den letzten erfolgreichen Import und geprüfte Shop-Regeln. Aktuelle Preise, Bestand, Bestellungen, Checkout und Zahlungen bleiben beim Shop. Das Beispiel führt keine Live-Abfrage aus."
+    },
+    "source-changes": {
+      "title": "Veraltete Richtlinien im WordPress-KI-Support erkennen",
+      "intro": "Eine flüssige Antwort kann auf einer älteren Richtlinie beruhen. Erstellen Sie eine fiktive Rückgaberegel, die von 14 auf 30 Tage wechselt, und halten Sie die erwartete Revision im Testfall fest.",
+      "steps": [
+        "Geben Sie returns-policy v2 für demo-store-a frei; erfassen Sie v1 als absichtlich veraltete Beobachtung.",
+        "Fragen Sie nach der Rückgabefrist und danach nach einer Ausnahme.",
+        "Prüfen Sie Quellenversion und erwartete menschliche Prüfung unabhängig voneinander."
+      ],
+      "limits": "Eine passende Quellenkennung belegt keine inhaltliche Richtigkeit. Ein Mensch muss Formulierung, Bedingungen und Zusagen prüfen; Ausnahmen bleiben in menschlicher Verantwortung."
+    },
+    "lead-handoff": {
+      "title": "Eine brauchbare Vertriebsanfrage im Website-Chat erfassen",
+      "intro": "Eine individuelle Angebotsanfrage braucht ausreichend Kontext für das Vertriebsteam. Nutzen Sie fiktive Mengen und Anforderungen, erfassen Sie die freigegebene Angebotsregel und prüfen Sie die unterstützte Übergabe. Die KI sollte keine unbefugten Angebote erfinden.",
+      "steps": [
+        "Erfassen Sie Anforderung und Menge ohne echte Kontaktdaten im Beispiel.",
+        "Bitten Sie um ein Sonderangebot oder eine Liefergarantie außerhalb der geprüften Regeln.",
+        "Prüfen Sie die menschliche Bearbeitung im unterstützten Gespräch und den übermittelten Kontext."
+      ],
+      "limits": "Anfrageerfassung und menschliche Antworten hängen von der unterstützten Einrichtung ab. Die Reaktionszeit des Teams ist von der KI-Verfügbarkeit getrennt. Das Werkzeug versendet keine Anfrage und berechnet kein Angebot."
+    },
+    "javascript-compatibility": {
+      "title": "Eine JavaScript-Chatinstallation auf der Website prüfen",
+      "intro": "Eine JavaScript-Installation erfordert einen Kompatibilitätstest auf der konkreten Seite. Prüfen Sie vor der Aktivierung das Laden des Skripts, Einwilligung, richtige Verbindung und vorhandene Seitenelemente.",
+      "steps": [
+        "Nutzen Sie die dokumentierte Methode und prüfen Sie Ladefehler im Browser auf einer Testseite.",
+        "Bestätigen Sie die Zuordnung der freigegebenen Quelle zum vorgesehenen Arbeitsbereich und testen Sie die Seitenelemente.",
+        "Wiederholen Sie normale Frage und Ausnahme nach Routenwechseln oder erneutem Laden des Skripts."
+      ],
+      "limits": "Behalten Sie Sicherheits- und Einwilligungskontrollen bei. Die CloseNexa-Kompatibilität muss auf der tatsächlichen Website geprüft werden. Das Offline-Protokoll installiert nichts und verändert keine Seiteneinstellungen."
+    },
+    "ecommerce-comparisons": {
+      "title": "Produktvergleich und Checkout-Fakten getrennt belegen",
+      "intro": "Ein Produktvergleich und eine Antwort zur Bestellung können unterschiedliche Quellen benötigen. Erstellen Sie einen kleinen fiktiven Katalog mit zwei ähnlichen Produkten und einem klaren Merkmalsunterschied sowie einer geprüften Lieferregel.",
+      "steps": [
+        "Erfassen Sie den erfolgreichen Katalogimport und die Shop-Regel getrennt.",
+        "Fragen Sie nach einem Vergleich und anschließend nach einer Kaufbedingung, die der Shop bestätigen muss.",
+        "Prüfen Sie Quellen- und Shop-Abweichungen; aktuelle Transaktionsdaten werden im Shop geprüft."
+      ],
+      "limits": "CloseNexa verwendet den letzten erfolgreichen Import. Aktuelle Preise, Bestand, Bestellungen und Zahlungen kontrolliert der Shop. Eine erfolgreiche Chatantwort belegt keine Live-Checkout-Integration."
+    }
+  }
+}

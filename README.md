@@ -2,7 +2,7 @@
 
 An open, offline QA aid from CloseNexa. Compare **manually recorded evidence** for the expected workspace, reviewed source, source version and handoff outcome. Use it after updating a policy or importing a catalogue.
 
-The project includes a Python CLI, a browser checker, synthetic examples and an original guide. A matching log still needs human review of the answer wording. The log schema is an example review format; provider integration is a separate step.
+The project includes a Python CLI, a browser checker, synthetic examples and seven practical guides in English, Spanish, Hebrew, Russian, German, Japanese and Chinese. A matching log still needs human review of the answer wording. The log schema is an example review format; provider integration is a separate step.
 
 ## Try the examples
 
@@ -22,6 +22,10 @@ The generated `docs/` directory is a static GitHub Pages site. The checker proce
 The source, expected Pages hostname and repository owner are in `site.json`. Confirm the actual organization and repository before publication. Configure GitHub Pages to deploy from **main /docs**. Public repositories are supported by GitHub Free for organizations. No custom domain is required.
 
 ## Build and verify locally
+
+The [published project](https://closenexa.github.io/chat-source-review/) has seven localized tool homepages, 49 guide versions and seven privacy pages. The original English guide URL is retained. JSON keys and synthetic questions stay in English; the guide explains this in each language. The optional product demo is also in English.
+
+The guides cover knowledge readiness, WordPress launch checks, WooCommerce catalogue snapshots, policy changes, sales handoff, JavaScript compatibility and product comparisons. Each includes a runnable synthetic log, expected findings and limits. Translations live in `content/locales/`; `scripts/expand_site.py` builds the reciprocal language links and sitemap. Add or change a topic only when it has a distinct useful procedure.
 
 Python 3.9+ and Node.js 18+ are needed for the full checks. There are no npm or Python dependencies to install.
 

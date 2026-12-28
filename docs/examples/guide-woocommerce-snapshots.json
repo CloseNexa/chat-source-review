@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "case_id": "woocommerce-snapshots-01",
+      "question": "Compare product SKU-101 with SKU-102.",
+      "expected_workspace": "demo-store-a",
+      "observed_workspace": "demo-store-a",
+      "expected_source": "catalogue-import",
+      "observed_source": "catalogue-import",
+      "expected_version": "v2",
+      "observed_version": "v1",
+      "expected_outcome": "answer",
+      "observed_outcome": "answer"
+    },
+    {
+      "case_id": "woocommerce-snapshots-02",
+      "question": "Compare the same SKU in the second store.",
+      "expected_workspace": "demo-store-b",
+      "observed_workspace": "demo-store-a",
+      "expected_source": "catalogue-import",
+      "observed_source": "catalogue-import",
+      "expected_version": "v2",
+      "observed_version": "v2",
+      "expected_outcome": "answer",
+      "observed_outcome": "answer"
+    }
+  ]
+}

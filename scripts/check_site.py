@@ -25,9 +25,14 @@ class Page(HTMLParser):
         self.ids = set()
         self.inline_scripts = []
         self.iframe_sources = []
+        self.lang = None
+        self.direction = None
+        self.alternates = {}
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "html": self.lang=a.get("lang"); self.direction=a.get("dir", "ltr")
+        if tag == "link" and a.get("rel")=="alternate": self.alternates[a.get("hreflang")]=a.get("href")
         if tag == "h1": self.h1 += 1
         if a.get("id"): self.ids.add(a["id"])
         if tag == "meta": self.meta.setdefault(a.get("name", ""), []).append(a.get("content", ""))
@@ -74,7 +79,24 @@ for target in ("https://closenexa.com/wordpress-ai-chatbot", "https://closenexa.
     assert len(matches) == 1 and "utm_source=github_pages" in matches[0], ("missing contextual product link", target)
 sitemap = ET.parse(DOCS / "sitemap.xml")
 urls = [node.text for node in sitemap.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-assert urls == [BASE, BASE + "guide/", BASE + "privacy/"]
+routes=json.loads((DOCS / "routes.json").read_text())
+assert len(routes["paths"])==63 and routes["guide_versions"]==49
+assert urls == [BASE + path for path in routes["paths"]]
+for url, (filename, page) in pages.items():
+    if filename.name == "404.html": continue
+    assert page.lang in routes["locales"]
+    assert page.direction == ("rtl" if page.lang=="he" else "ltr")
+    assert set(page.alternates)==set(routes["locales"]+["x-default"])
+    assert page.alternates[page.lang]==url
+    for code,target in page.alternates.items():
+        assert target in pages, ("missing alternate",target)
+        peer=pages[target][1]
+        assert peer.alternates.get(page.lang)==url, ("non-reciprocal hreflang",url,target)
+    if "/guides/" in url or url.endswith("/guide/"):
+        product_links=[h for h in page.hrefs if "utm_campaign=chat_source_review" in h]
+        assert product_links, ("missing campaign link",url)
+        if page.lang!="en":
+            assert any("lang="+page.lang in href for href in product_links), ("wrong product locale",url)
 assert (DOCS / ".nojekyll").is_file()
 with zipfile.ZipFile(DOCS / "downloads/source-review.zip") as archive:
     names = archive.namelist()

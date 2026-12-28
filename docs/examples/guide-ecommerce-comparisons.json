@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "case_id": "ecommerce-comparisons-01",
+      "question": "Which of these two products fits the requirement?",
+      "expected_workspace": "demo-store-a",
+      "observed_workspace": "demo-store-a",
+      "expected_source": "reviewed-product-comparison",
+      "observed_source": "reviewed-product-comparison",
+      "expected_version": "v2",
+      "observed_version": "v1",
+      "expected_outcome": "answer",
+      "observed_outcome": "answer"
+    },
+    {
+      "case_id": "ecommerce-comparisons-02",
+      "question": "Can you guarantee current checkout stock?",
+      "expected_workspace": "demo-store-a",
+      "observed_workspace": "demo-store-a",
+      "expected_source": "reviewed-product-comparison",
+      "observed_source": "reviewed-product-comparison",
+      "expected_version": "v2",
+      "observed_version": "v2",
+      "expected_outcome": "human_review",
+      "observed_outcome": "answer"
+    }
+  ]
+}

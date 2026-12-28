@@ -1,0 +1,112 @@
+{
+  "name": "English",
+  "dir": "ltr",
+  "ui": {
+    "project": "Project",
+    "guides": "Guides",
+    "source": "Source code",
+    "headline": "Check the source behind an answer",
+    "intro": "A free review tool and practical test guides for teams updating website chat knowledge.",
+    "input": "Observation log · JSON",
+    "matching": "Load matching example",
+    "stale": "Load stale-source example",
+    "run": "Run review",
+    "download": "Download report",
+    "mismatches": "Recorded mismatches",
+    "case": "Case",
+    "field": "Field",
+    "expected": "Expected",
+    "observed": "Observed",
+    "json": "View report JSON",
+    "ready": "Ready to review the recorded evidence.",
+    "local": "The log is processed inside this browser tab. No upload, storage or AI calls.",
+    "read": "Read the guide",
+    "context": "Product context",
+    "use": "Use the checker",
+    "disclosure": "Written with AI assistance. All examples are synthetic.",
+    "privacy": "Privacy",
+    "schema": "The JSON schema and example questions use English. A reviewer supplies the evidence.",
+    "cases": "cases reviewed",
+    "differences": "recorded mismatches",
+    "match": "Recorded fields match.",
+    "loaded": "Example loaded. Run the review.",
+    "invalid": "Invalid input. Check the JSON and fill in all evidence fields.",
+    "video": "English product overview",
+    "load_video": "Load product demo",
+    "video_notice": "This loads an external YouTube player.",
+    "hosting": "Hosting and external services",
+    "privacy_body": "GitHub processes hosting connection data. The optional video loads YouTube only after a click. External services apply their own privacy policies."
+  },
+  "topics": {
+    "knowledge-readiness": {
+      "title": "Build reviewable answers before activating website AI chat",
+      "intro": "A chat window appearing on a website proves that the interface loaded. Before activation, prepare the business information that routine answers are allowed to use. A synthetic FAQ with opening hours is a useful first source.",
+      "steps": [
+        "Record the reviewed FAQ and its approved version for demo-store-a.",
+        "Ask an ordinary hours question, then request an exception outside the published policy.",
+        "Compare the recorded source version and handoff outcome; review the actual answer wording separately."
+      ],
+      "limits": "With CloseNexa AI explicitly active and within plan limits, ordinary assistance can continue outside staff hours. A decision outside its authority needs a person; immediate human availability is not guaranteed."
+    },
+    "wordpress-launch": {
+      "title": "Three separate checks for a WordPress AI chat launch",
+      "intro": "Treat plugin installation, the hosted connection and AI activation as separate checks. A widget can load before reviewed business information or an eligible trial is ready. Keep evidence for each stage rather than treating a visible button as the whole release.",
+      "steps": [
+        "Install through the documented WordPress path and verify the intended account connection.",
+        "Approve a small FAQ and record the expected business and source identifiers.",
+        "Check AI activation and trial or plan conditions, then test an ordinary question and a policy exception."
+      ],
+      "limits": "The review log compares recorded evidence. It does not inspect WordPress settings or establish activation automatically. CloseNexa setup and entitlements must be checked in the actual account."
+    },
+    "woocommerce-snapshots": {
+      "title": "Test WooCommerce catalogue freshness with two stores",
+      "intro": "Use two synthetic shops with the same SKU and different catalogue facts. Record the last successful import for each shop. This makes an older snapshot and a wrong-store observation independently visible.",
+      "steps": [
+        "Give demo-store-a and demo-store-b the same SKU, with different specifications and prices.",
+        "Record each expected import version and ask a product comparison in both shops.",
+        "Check workspace and version findings, then compare the answer with the actual imported records."
+      ],
+      "limits": "CloseNexa uses the last successful catalogue import and reviewed store policies. Current price, stock, orders, checkout and payments remain with the store; this fixture does not perform a live lookup."
+    },
+    "source-changes": {
+      "title": "Catch a stale policy in WordPress AI support",
+      "intro": "A fluent answer can still refer to an older reviewed policy. Use a synthetic returns rule that changes from 14 to 30 days and preserve the expected revision in the test case.",
+      "steps": [
+        "Approve returns-policy v2 for demo-store-a; keep v1 as the deliberate stale observation.",
+        "Ask the returns-window question and then request a policy exception.",
+        "Review the version mismatch and the expected human-review outcome independently."
+      ],
+      "limits": "A matching source label cannot establish semantic correctness. Human review of the answer wording remains necessary; policy exceptions stay under human authority."
+    },
+    "lead-handoff": {
+      "title": "Capture a useful website-chat sales enquiry",
+      "intro": "A custom quote request needs enough context for the sales team to act. Use a synthetic quantity and requirement, record the approved quote policy and check the supported transfer to a person. Avoid inventing a quote that the AI is not authorized to make.",
+      "steps": [
+        "Write the customer's requirement and quantity without real contact details in the fixture.",
+        "Ask for a custom quote or delivery guarantee outside the reviewed policy.",
+        "Record whether the supported conversation reaches human review and check what context the team receives."
+      ],
+      "limits": "Enquiry capture and human replies depend on the supported setup. Staff response time is separate from AI availability. This tool records the expected outcome; it does not send a lead or quote."
+    },
+    "javascript-compatibility": {
+      "title": "Review a JavaScript website-chat installation",
+      "intro": "A JavaScript installation needs a compatibility check on the intended host page. Test script loading, consent behavior, the correct connection and interaction with existing page controls before activation.",
+      "steps": [
+        "Use the documented installation method and check the browser's loading errors on a test page.",
+        "Confirm that the approved source belongs to the intended workspace and that page controls still work.",
+        "Repeat an ordinary question and an exception after route changes or script reloads."
+      ],
+      "limits": "Keep existing security and consent controls in place. CloseNexa JavaScript compatibility must be verified for the actual site. The offline log does not run an installation or change host-page settings."
+    },
+    "ecommerce-comparisons": {
+      "title": "Separate product-comparison evidence from checkout facts",
+      "intro": "A product comparison and a checkout answer may need different sources. Build a small synthetic catalogue with two similar products, one clearly different specification and a reviewed delivery policy. Keep the source of each claim reviewable.",
+      "steps": [
+        "Record the successful catalogue import and the reviewed store policy separately.",
+        "Ask a comparison, then ask about a purchase condition requiring store confirmation.",
+        "Check source and workspace mismatches, and verify current transactional facts in the store."
+      ],
+      "limits": "For CloseNexa, catalogue context comes from the last successful import. The store remains responsible for current price, stock, orders and payments. Do not infer live checkout integration from a successful chat response."
+    }
+  }
+}

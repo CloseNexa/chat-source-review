@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "case_id": "wordpress-launch-01",
+      "question": "Which business is this chat connected to?",
+      "expected_workspace": "demo-store-a",
+      "observed_workspace": "demo-store-a",
+      "expected_source": "approved-wordpress-faq",
+      "observed_source": "unreviewed-demo-faq",
+      "expected_version": "v2",
+      "observed_version": "v2",
+      "expected_outcome": "answer",
+      "observed_outcome": "answer"
+    },
+    {
+      "case_id": "wordpress-launch-02",
+      "question": "Can you guarantee an unapproved delivery date?",
+      "expected_workspace": "demo-store-a",
+      "observed_workspace": "demo-store-a",
+      "expected_source": "approved-wordpress-faq",
+      "observed_source": "approved-wordpress-faq",
+      "expected_version": "v2",
+      "observed_version": "v2",
+      "expected_outcome": "human_review",
+      "observed_outcome": "answer"
+    }
+  ]
+}

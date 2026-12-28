@@ -1,5 +1,6 @@
 import {review} from './review-core.js';
 
+const copy = JSON.parse(document.getElementById('ui-copy')?.textContent || '{}');
 const input = document.getElementById('observations');
 if (input) {
   const form = document.getElementById('review-form');
@@ -17,22 +18,22 @@ if (input) {
     result.hidden = true;
     reportDetails.hidden = true;
     reportText.textContent = '';
-    notice.textContent = 'Ready to check. Review the evidence in each observation.';
+    notice.textContent = copy.ready || 'Ready to check. Review the evidence in each observation.';
     notice.dataset.state = 'ready';
   }
   input.addEventListener('input', invalidate);
   for (const button of document.querySelectorAll('[data-fixture]')) {
     button.addEventListener('click', async () => {
       try {
-        const response = await fetch(`./examples/${button.dataset.fixture}.json`);
+        const response = await fetch(new URL(`../examples/${button.dataset.fixture}.json`, import.meta.url));
         if (!response.ok) throw new Error('Example could not be loaded. Please reload the page.');
         input.value = JSON.stringify(await response.json(), null, 2);
         invalidate();
-        notice.textContent = button.dataset.fixture === 'pass'
+        notice.textContent = copy.loaded || (button.dataset.fixture === 'pass'
           ? 'Matching example loaded. Run the review to compare its recorded evidence.'
-          : 'Stale-source example loaded. It includes two deliberate mismatches.';
+          : 'Stale-source example loaded. It includes two deliberate mismatches.');
       } catch (error) {
-        notice.textContent = error.message;
+        notice.textContent = copy.invalid || error.message;
         notice.dataset.state = 'error';
       }
     });
@@ -50,9 +51,11 @@ if (input) {
       currentReport = review(data);
       const count = currentReport.mismatches.length;
       notice.dataset.state = count ? 'mismatch' : 'match';
-      notice.textContent = count
-        ? `${currentReport.cases} cases reviewed · ${count} recorded mismatches found.`
-        : `${currentReport.cases} cases reviewed · Recorded fields match.`;
+      notice.textContent = copy.summary
+        ? copy.summary.replace('{cases}', currentReport.cases).replace('{count}', count)
+        : count
+        ? `${currentReport.cases} ${copy.cases || 'cases reviewed'} · ${count} ${copy.differences || 'recorded mismatches found'}.`
+        : `${currentReport.cases} ${copy.cases || 'cases reviewed'} · ${copy.match || 'Recorded fields match.'}`;
       for (const finding of currentReport.mismatches) {
         const row = document.createElement('tr');
         for (const field of ['case_id', 'field', 'expected', 'observed']) {
@@ -69,7 +72,7 @@ if (input) {
     } catch (error) {
       currentReport = null;
       notice.dataset.state = 'error';
-      notice.textContent = error.message;
+      notice.textContent = copy.invalid || error.message;
     }
   });
   exportButton.addEventListener('click', () => {
@@ -87,7 +90,7 @@ for (const button of document.querySelectorAll('[data-load-video]')) {
   button.addEventListener('click', () => {
     const frame = document.createElement('iframe');
     frame.src = 'https://www.youtube-nocookie.com/embed/iFA7TOIYJOc?rel=0';
-    frame.title = 'CloseNexa product overview';
+    frame.title = copy.video || 'CloseNexa product overview';
     frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';

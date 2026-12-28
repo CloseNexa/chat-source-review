@@ -1,0 +1,112 @@
+{
+  "name": "Español",
+  "dir": "ltr",
+  "ui": {
+    "project": "Proyecto",
+    "guides": "Guías",
+    "source": "Código fuente",
+    "headline": "Comprueba la fuente de una respuesta",
+    "intro": "Una herramienta gratuita y guías prácticas para revisar cambios en el conocimiento del chat.",
+    "input": "Registro de observaciones · JSON",
+    "matching": "Cargar ejemplo coincidente",
+    "stale": "Cargar ejemplo desactualizado",
+    "run": "Revisar",
+    "download": "Descargar informe",
+    "mismatches": "Diferencias registradas",
+    "case": "Caso",
+    "field": "Campo",
+    "expected": "Esperado",
+    "observed": "Observado",
+    "json": "Ver informe JSON",
+    "ready": "Listo para revisar las observaciones.",
+    "local": "El registro se procesa en esta pestaña. Sin carga de datos, almacenamiento ni llamadas de IA.",
+    "read": "Leer la guía",
+    "context": "Contexto del producto",
+    "use": "Usar la herramienta",
+    "disclosure": "Preparado con ayuda de IA. Todos los ejemplos son ficticios.",
+    "privacy": "Privacidad",
+    "schema": "El esquema JSON y las preguntas de ejemplo están en inglés. El revisor aporta la evidencia.",
+    "cases": "casos revisados",
+    "differences": "diferencias registradas",
+    "match": "Los campos registrados coinciden.",
+    "loaded": "Ejemplo cargado. Ejecuta la revisión.",
+    "invalid": "Entrada no válida. Revisa el JSON y completa los campos de evidencia.",
+    "video": "Presentación del producto en inglés",
+    "load_video": "Cargar demostración",
+    "video_notice": "Se cargará un reproductor externo de YouTube.",
+    "hosting": "Alojamiento y servicios externos",
+    "privacy_body": "GitHub procesa datos de conexión del alojamiento. El vídeo carga YouTube solo tras pulsar el botón. Cada servicio externo aplica su política de privacidad."
+  },
+  "topics": {
+    "knowledge-readiness": {
+      "title": "Prepara respuestas verificables antes de activar el chat con IA",
+      "intro": "Que aparezca una ventana de chat demuestra que la interfaz se ha cargado. Antes de activar la IA, prepara la información que puede utilizar en respuestas rutinarias. Un FAQ ficticio con horarios sirve como primera fuente.",
+      "steps": [
+        "Registra el FAQ revisado y su versión aprobada para demo-store-a.",
+        "Pregunta por el horario y después solicita una excepción a la política publicada.",
+        "Compara la versión y el resultado de la derivación; revisa por separado el texto de la respuesta."
+      ],
+      "limits": "Con la IA de CloseNexa activada expresamente y dentro de los límites del plan, la asistencia habitual puede continuar fuera del horario del equipo. Las decisiones no autorizadas requieren revisión humana; la disponibilidad inmediata no está garantizada."
+    },
+    "wordpress-launch": {
+      "title": "Tres comprobaciones para lanzar un chat con IA en WordPress",
+      "intro": "Comprueba por separado la instalación del plugin, la conexión con la cuenta alojada y la activación de la IA. El widget puede aparecer antes de que el conocimiento revisado o una prueba válida estén listos. Conserva evidencia de cada etapa.",
+      "steps": [
+        "Sigue la instalación documentada de WordPress y comprueba la conexión con la cuenta correcta.",
+        "Aprueba un FAQ breve y registra los identificadores del negocio y de la fuente.",
+        "Comprueba la activación y las condiciones de prueba o plan; pregunta algo habitual y solicita una excepción."
+      ],
+      "limits": "El registro compara observaciones aportadas por el revisor. No inspecciona WordPress ni confirma automáticamente la activación. La configuración y los permisos se comprueban en la cuenta real de CloseNexa."
+    },
+    "woocommerce-snapshots": {
+      "title": "Comprueba la actualización del catálogo WooCommerce con dos tiendas",
+      "intro": "Utiliza dos tiendas ficticias con el mismo SKU y datos distintos. Registra la última importación completada de cada una. Así podrás distinguir una versión antigua de una observación atribuida a la tienda equivocada.",
+      "steps": [
+        "Asigna el mismo SKU a demo-store-a y demo-store-b con características y precios diferentes.",
+        "Registra la versión de importación esperada y pide una comparación en ambas tiendas.",
+        "Revisa los errores de tienda y versión; contrasta la respuesta con los registros importados."
+      ],
+      "limits": "CloseNexa utiliza la última importación completada y políticas revisadas. El precio y stock actuales, los pedidos, el pago y el checkout siguen en la tienda. Este ejemplo no consulta datos en tiempo real."
+    },
+    "source-changes": {
+      "title": "Detecta una política antigua en el chat de soporte WordPress",
+      "intro": "Una respuesta fluida puede basarse en una política anterior. Crea una regla ficticia de devoluciones que cambie de 14 a 30 días y conserva la revisión esperada junto al caso de prueba.",
+      "steps": [
+        "Aprueba returns-policy v2 para demo-store-a y usa v1 como observación desactualizada deliberada.",
+        "Pregunta por el plazo de devolución y después solicita una excepción.",
+        "Revisa por separado la versión y el resultado esperado de revisión humana."
+      ],
+      "limits": "Que coincida la etiqueta de la fuente no demuestra que el significado sea correcto. Una persona debe revisar las condiciones y promesas de la respuesta; las excepciones siguen bajo su autoridad."
+    },
+    "lead-handoff": {
+      "title": "Recoge una consulta comercial útil desde el chat web",
+      "intro": "Una petición de presupuesto necesita contexto suficiente para que ventas pueda actuar. Utiliza cantidades y requisitos ficticios, registra la política aprobada y comprueba la derivación a una persona. La IA no debe inventar presupuestos fuera de su autorización.",
+      "steps": [
+        "Registra el requisito y la cantidad sin incluir datos de contacto reales.",
+        "Pide un presupuesto especial o una garantía de entrega fuera de la política revisada.",
+        "Comprueba que la conversación admita revisión humana y qué contexto recibe el equipo."
+      ],
+      "limits": "La captura de consultas y las respuestas humanas dependen de la configuración compatible. El tiempo de respuesta del equipo es independiente de la disponibilidad de IA. La herramienta no envía consultas ni presupuestos."
+    },
+    "javascript-compatibility": {
+      "title": "Revisa la instalación JavaScript de un chat web",
+      "intro": "La instalación JavaScript requiere comprobar la compatibilidad en la página concreta. Antes de activar respuestas, revisa la carga del script, el consentimiento, la conexión correcta y los controles existentes de la página.",
+      "steps": [
+        "Usa el método documentado y revisa los errores de carga del navegador en una página de prueba.",
+        "Confirma que la fuente aprobada corresponde al espacio de trabajo previsto y que los controles siguen funcionando.",
+        "Repite una pregunta habitual y una excepción tras cambios de ruta o recargas del script."
+      ],
+      "limits": "Mantén las protecciones y controles de consentimiento. La compatibilidad de CloseNexa debe verificarse en el sitio real. El registro sin conexión no instala scripts ni modifica la página."
+    },
+    "ecommerce-comparisons": {
+      "title": "Separa la comparación de productos de los datos del checkout",
+      "intro": "La comparación de productos y una respuesta sobre la compra pueden requerir fuentes distintas. Prepara un catálogo ficticio con dos productos similares y una especificación claramente diferente, además de una política de entrega revisada.",
+      "steps": [
+        "Registra por separado la importación completada del catálogo y la política de la tienda.",
+        "Pide una comparación y después una condición de compra que requiera confirmación de la tienda.",
+        "Revisa las diferencias de fuente o tienda y verifica los datos transaccionales actuales en la tienda."
+      ],
+      "limits": "CloseNexa usa el contexto de la última importación completada. La tienda conserva la responsabilidad del precio, stock, pedidos y pagos actuales. Una respuesta del chat no demuestra una integración con el checkout en tiempo real."
+    }
+  }
+}

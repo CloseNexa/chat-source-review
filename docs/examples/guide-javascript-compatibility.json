@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "case_id": "javascript-compatibility-01",
+      "question": "Which business information can this installed chat use?",
+      "expected_workspace": "demo-store-a",
+      "observed_workspace": "demo-store-a",
+      "expected_source": "approved-host-page-faq",
+      "observed_source": "approved-host-page-faq",
+      "expected_version": "v2",
+      "observed_version": "v1",
+      "expected_outcome": "answer",
+      "observed_outcome": "answer"
+    },
+    {
+      "case_id": "javascript-compatibility-02",
+      "question": "Can you make a policy exception after navigating to another route?",
+      "expected_workspace": "demo-store-a",
+      "observed_workspace": "demo-store-a",
+      "expected_source": "approved-host-page-faq",
+      "observed_source": "approved-host-page-faq",
+      "expected_version": "v2",
+      "observed_version": "v2",
+      "expected_outcome": "human_review",
+      "observed_outcome": "answer"
+    }
+  ]
+}
